@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mahasiswa - Raddit El Yazid</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="ee.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <img src="ee.jpg" alt="Foto Mahasiswa" class="profile-photo" />
+      <div class="header-text">
+        <h1>Raddit El Yazid</h1>
+        <p class="slogan">"Kesuksesan adalah hasil dari kerja keras dan ketekunan."</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <ul>
+        <li><button data-target="biodata" class="active">Biodata</button></li>
+        <li><button data-target="pendidikan">Pendidikan</button></li>
+        <li><button data-target="pengalaman">Pengalaman</button></li>
+        <li><button data-target="keahlian">Keahlian</button></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="content">
+        <h2>Biodata</h2>
+        <p>NIM: 2024081042</p>
+        <p>Nama: Raddit El Yazid</p>
+        <p>Tanggal Lahir: 22 September 2006</p>
+        <p>Tempat Lahir: Tangerang Selatan</p>
+      </section>
+
+      <aside>
+  <h3>Informasi Kontak</h3>
+  <div class="aside-card">
+    <i class="fas fa-envelope"></i>
+    <p>Email: <br><strong>radditelyazid22@gmail.com</strong></p>
+  </div>
+
+  <div class="aside-card">
+    <i class="fas fa-phone"></i>
+    <p>Telepon: <br><strong>‪+62 857-7807-5490‬</strong></p>
+  </div>
+
+  <div class="aside-card">
+    <i class="fas fa-map-marker-alt"></i>
+    <p>Alamat: <br><strong>Tangsel, Villa Dago Pamulang</strong></p>
+  </div>
+</aside>
+    </main>
+  </div>
+
+
+  <footer>
+    <p>&copy; 2025 | Raddit El Yazid. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const content = {
+      biodata: `
+        <h2>Biodata</h2>
+        <p>NIM: 2024081042</p>
+        <p>Nama: Raddit El Yazid</p>
+        <p>Tanggal Lahir: 22 September 2006</p>
+        <p>Tempat Lahir: Tangerang Selatan</p>
+      `,
+      pendidikan: `
+        <h2>Pendidikan</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Universitas Pembangunan Jaya</h3>
+              <p>S1 Sistem Informasi (2024 - 2028)</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Pondok Pesantren Darul Muttaqien</h3>
+              <p>SMP (2018 - 2021) SMA (2019 - 2024)</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>SD Al - Zahra Indonesia</h3>
+              <p>(2012 - 2018)</p>
+            </div>
+          </div>
+        </div>
+      `,
+      pengalaman: `
+        <h2>Pengalaman</h2>
+        <ul>
+          <li>Menjadi Koordinator Keamanan Acara Concordia 2024</li>
+          <li>Anggota Divisi Keamanan GIDHUB 2025</li>
+          <li>Juara 1 Lomba Taekwondo - Liga DKI 9</li>
+          <li>Juara 3 Lomba Taekwondo - Pugnator nasional</li>
+        </ul>
+      `,
+      keahlian: `
+        <h2>Keahlian</h2>
+        <ul>      
+          <li>Web Development (HTML, CSS, JS, Laravel)</li>
+          <li>Database Management (MySQL, JSON)</li>
+          <li>Team Work</li>
+          <li>Event Management</li>
+        </ul>
+      `,
+      publikasi: `
+        <h2>Publikasi</h2>
+        <ul>
+          <li>Artikel: Pengembangan Aplikasi Web 2020</li>
+          <li>Jurnal Sistem Informasi 2023</li>
+        </ul>
+      `
+    };
+
+    const buttons = document.querySelectorAll('nav button');
+    const contentBox = document.getElementById('content');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-target');
+        contentBox.style.opacity = 0;
+        setTimeout(() => {
+          contentBox.innerHTML = content[target];
+          contentBox.style.opacity = 1;
+        }, 250);
+      });
+    });
+  </script>
+</body>
+</html>
